@@ -22,7 +22,7 @@ mvn -pl minispring-tests -Dtest=FrameworkContainerTest,FrameworkFailureTest,AopA
 mvn -pl demo-venue,minispring-tests -Dtest=VenueServiceTest,VenueIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
-图书测试（C 完成后）：
+图书测试（领域 + 集成，L01–L08、B01–B07、T15–T18）：
 
 ```bash
 mvn -pl demo-library,minispring-tests -Dtest=LibraryDomainTest,LibraryIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false test
@@ -32,8 +32,8 @@ mvn -pl demo-library,minispring-tests -Dtest=LibraryDomainTest,LibraryIntegratio
 
 - `minispring-core`：显式注册、构造器注入、singleton/prototype、`@Init`/`@Destroy` 生命周期、JDK 接口代理（`@Monitored`）、日志与计时拦截器链、访问统计装饰器。
 - `demo-venue`：场地登记业务。`VenueService` 实现 `VenueOperations`，通过 `@Qualifier("emailNotice")` 从两个 `NoticeSender` 中选择邮件通知。`VenueContainerSetup.open()` 装配容器。
-- `demo-library`：图书借阅业务（待 C 完成）。
-- `minispring-tests`：框架测试 T01–T13、五项异常补充、场地集成 V01/V02、T14。
+- `demo-library`：图书借阅业务。策略（`BorrowPolicy`，学生 14 天 / 教师 30 天）、状态（`BookState`）、模板方法（`AbstractBorrowWorkflow`）、观察者（`BorrowEventPublisher`）、适配器（`SmsNoticeAdapter` 对接 `LegacySmsClient`）。`LibraryContainerSetup.openWithEmail()` / `openWithSms()` 只替换通知渠道。
+- `minispring-tests`：框架测试 T01–T13、五项异常补充、场地集成 V01/V02/T14、图书集成 L06/L07/T18/B07。
 
 ## 实际限制
 

@@ -1,7 +1,8 @@
-mvn clean verify 输出（2026-12-16）
+mvn clean verify 输出（2026-12-16，拉取 C 的 C1/C2 合并后重跑）
 
 命令：mvn clean verify
 JDK：本机运行器 JDK 24，编译目标 release 21。
+Maven：3.9.9
 
 [INFO] Reactor Build Order:
 [INFO] minispring-project [pom]
@@ -17,40 +18,47 @@ JDK：本机运行器 JDK 24，编译目标 release 21。
 --- demo-venue ---
 [INFO] Compiling 7 source files
 [INFO] Running edu.whu.demo.venue.VenueServiceTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.159 s
 
 --- demo-library ---
-[INFO] Compiling 3 source files
-[INFO] No tests to run.
+[INFO] Compiling 30 source files
+[INFO] Running edu.whu.demo.library.LibraryDomainTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.243 s
 
 --- minispring-tests ---
-[INFO] Compiling 5 source files
+[INFO] Compiling 6 source files
 [INFO] Running edu.whu.minispring.framework.AopAndMetricsTest
-[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.145 s
 [INFO] Running edu.whu.minispring.framework.FrameworkContainerTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s
 [INFO] Running edu.whu.minispring.framework.FrameworkFailureTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s
 [INFO] Running edu.whu.minispring.framework.ReactorSmokeTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s
+[INFO] Running edu.whu.minispring.library.LibraryIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s
 [INFO] Running edu.whu.minispring.venue.VenueIntegrationTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s
 
 [INFO] Results:
-[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0  (minispring-tests 模块内)
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0  (minispring-tests 模块内)
 
-[INFO] Reactor Summary:
-[INFO] minispring-project  SUCCESS
-[INFO] minispring-core     SUCCESS
-[INFO] demo-venue          SUCCESS
-[INFO] demo-library        SUCCESS
-[INFO] minispring-tests    SUCCESS
+[INFO] Reactor Summary for minispring-project 1.0.0:
+[INFO] minispring-project ................................. SUCCESS [  0.537 s]
+[INFO] minispring-core .................................... SUCCESS [  6.625 s]
+[INFO] demo-venue ......................................... SUCCESS [  4.978 s]
+[INFO] demo-library ....................................... SUCCESS [  5.683 s]
+[INFO] minispring-tests ................................... SUCCESS [  4.434 s]
 [INFO] BUILD SUCCESS
+[INFO] Total time:  22.576 s
 
-测试通过情况：
-- 框架 T01-T13：FrameworkContainerTest 9 个 + AopAndMetricsTest 6 个 = 15 个（含五项异常：FrameworkFailureTest 5 个）
-- 场地 V01/V02、T14：VenueIntegrationTest 2 个
+测试通过情况（合计 35 个，全部通过）：
+- 框架 T01-T13：FrameworkContainerTest 9 个 + AopAndMetricsTest 6 个 = 15 个
+- 五项异常补充：FrameworkFailureTest 5 个
+- 反应器冒烟：ReactorSmokeTest 1 个
 - 场地领域：VenueServiceTest 2 个
-- 图书借阅：C 尚未实现，demo-library 仅有接口桩，无测试
+- 场地集成 V01/V02、T14：VenueIntegrationTest 2 个
+- 图书领域 B01-B07、L01-L05、L08、T15-T17：LibraryDomainTest 7 个
+- 图书集成 L06、L07、T18、B07：LibraryIntegrationTest 3 个
 
-未通过项：无。图书模块待 C 完成 C1/C2 后补充。
+未通过项：无。
