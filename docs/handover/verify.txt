@@ -1,0 +1,56 @@
+mvn clean verify 输出（2026-12-16）
+
+命令：mvn clean verify
+JDK：本机运行器 JDK 24，编译目标 release 21。
+
+[INFO] Reactor Build Order:
+[INFO] minispring-project [pom]
+[INFO] minispring-core    [jar]
+[INFO] demo-venue         [jar]
+[INFO] demo-library       [jar]
+[INFO] minispring-tests   [jar]
+
+--- minispring-core ---
+[INFO] Compiling 31 source files with javac [debug release 21]
+[INFO] No tests to run.
+
+--- demo-venue ---
+[INFO] Compiling 7 source files
+[INFO] Running edu.whu.demo.venue.VenueServiceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+
+--- demo-library ---
+[INFO] Compiling 3 source files
+[INFO] No tests to run.
+
+--- minispring-tests ---
+[INFO] Compiling 5 source files
+[INFO] Running edu.whu.minispring.framework.AopAndMetricsTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running edu.whu.minispring.framework.FrameworkContainerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running edu.whu.minispring.framework.FrameworkFailureTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running edu.whu.minispring.framework.ReactorSmokeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Running edu.whu.minispring.venue.VenueIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] Results:
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0  (minispring-tests 模块内)
+
+[INFO] Reactor Summary:
+[INFO] minispring-project  SUCCESS
+[INFO] minispring-core     SUCCESS
+[INFO] demo-venue          SUCCESS
+[INFO] demo-library        SUCCESS
+[INFO] minispring-tests    SUCCESS
+[INFO] BUILD SUCCESS
+
+测试通过情况：
+- 框架 T01-T13：FrameworkContainerTest 9 个 + AopAndMetricsTest 6 个 = 15 个（含五项异常：FrameworkFailureTest 5 个）
+- 场地 V01/V02、T14：VenueIntegrationTest 2 个
+- 场地领域：VenueServiceTest 2 个
+- 图书借阅：C 尚未实现，demo-library 仅有接口桩，无测试
+
+未通过项：无。图书模块待 C 完成 C1/C2 后补充。
